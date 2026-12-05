@@ -18,7 +18,7 @@ def find_binary(name):
 
 
 FFMPEG, FFPROBE = find_binary("ffmpeg"), find_binary("ffprobe")
-FPS_STEPS = [0.5, 1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 24, 30, 50, 60]
+FPS_STEPS = [0.5, 1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 24, 30]
 # low-res image sequence for instant scrub preview; PREVIEW_FPS is the fallback seq rate
 # used only when the source frame rate can't be probed (some GIFs / VFR files)
 PREVIEW_FPS, PREVIEW_H = 12, 480
