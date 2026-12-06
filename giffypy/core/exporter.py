@@ -49,7 +49,8 @@ class ExportController:
         self.window.info.setText(f"{tot:.1f}s → ~{int(tot * fps)} frames")
         ready = bool(
             self.window.path and self.window.tl.segs) and not self.window.busy
-        self.window.overBtn.setEnabled(ready)
+        self.window.overBtn.setEnabled(
+            ready and not self.is_screen_recording_path())
         self.window.numBtn.setEnabled(
             ready and not self.is_screen_recording_path())
         self.window.saveAsBtn.setEnabled(ready)
