@@ -53,6 +53,8 @@ class ExportController:
         self.window.numBtn.setEnabled(
             ready and not self.is_screen_recording_path())
         self.window.saveAsBtn.setEnabled(ready)
+        self.window.resaveBtn.setEnabled(
+            ready and bool(getattr(self.window, "last_save_path", None)))
         self.window.folder.setEnabled(
             ready and not self.is_screen_recording_path())
         self.window.discard_btn.setEnabled(ready)
@@ -74,6 +76,10 @@ class ExportController:
                 out += ext
         elif mode == "numbered":
             out = next_numbered_export_path(self.window.path, ext)
+        elif mode == "resave":
+            if not self.window.last_save_path:
+                return
+            out = self.window.last_save_path
         elif mode == "overwrite":
             if os.path.exists(out):
                 msg = f"“{os.path.basename(out)}” already exists and will be replaced."
@@ -125,9 +131,11 @@ class ExportController:
                 self.window.player.setSource(QUrl())
             try:
                 os.replace(self.window.tmp, self.window.out)
+                self.window.last_save_path = self.window.out
                 self.window.bar.setValue(100)
                 self.window.status.setText(
                     f"✔ Saved {os.path.basename(self.window.out)} ({os.path.getsize(self.window.out) / 1e6:.2f} MB)")
+                self.refresh()
             except OSError as ex:
                 self.window.status.setText(f"Couldn't write output: {ex}")
         else:

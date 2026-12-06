@@ -62,6 +62,7 @@ class Main(QMainWindow):
         s.setWindowTitle("GiffyPy")
         s.setAcceptDrops(True)
         s.path, s.W, s.H, s.undo, s.crop, s.proxied = None, 0, 0, [], None, False
+        s.last_save_path = None
         s.busy = False
         s.load_token = 0
         s.recording_stopping = False
@@ -372,6 +373,7 @@ class Main(QMainWindow):
         s.placeholder.hide()
         s.vitem.show()
         s.path, s.W, s.H, s.undo, s.proxied = path, W, H, [], False
+        s.last_save_path = None
         s.view.set_pan_enabled(True)
         s.src_fps = fps
         s.tl.segs, s.tl.dur = [], dur

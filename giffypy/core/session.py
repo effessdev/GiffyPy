@@ -30,6 +30,7 @@ def reset_session(window):
     window.pitem.hide()
     window.vitem.hide()
     window.path = None
+    window.last_save_path = None
     window.W = 0
     window.H = 0
     window.undo = []

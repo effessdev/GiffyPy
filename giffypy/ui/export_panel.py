@@ -80,6 +80,11 @@ def build_export_panel(window):
         "Choose where to save the file",
         lambda: window.export("saveas"),
     )
+    window.resaveBtn = _export_button(
+        "Overwrite Last Save",
+        "Save over the file you last saved, replacing it without asking again",
+        lambda: window.export("resave"),
+    )
 
     window.bar = QProgressBar()
     window.bar.setRange(0, 100)
@@ -128,6 +133,7 @@ def build_export_panel(window):
     right.addWidget(window.overBtn)
     right.addWidget(window.numBtn)
     right.addWidget(window.saveAsBtn)
+    right.addWidget(window.resaveBtn)
     right.addWidget(window.controls_rule)
     right.addWidget(window.folder)
     right.addWidget(window.discard_btn)
@@ -146,6 +152,7 @@ def build_export_panel(window):
         window.overBtn,
         window.numBtn,
         window.saveAsBtn,
+        window.resaveBtn,
         window.info,
         window.folder,
         window.discard_btn,
